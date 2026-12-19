@@ -59,8 +59,7 @@
 
   const form = document.querySelector('[data-seletor]');
   const barra = document.querySelector('[data-barra]');
-  if (!form) return;
-  const principal = form.querySelector('[data-principal] a');
+  const principal = document.querySelector('[data-principal] a');
   const atualizar = () => {
     const o = form.querySelector('input:checked');
     const links = [principal, barra?.querySelector('a')].filter(Boolean);
@@ -70,10 +69,12 @@
       barra.querySelector('[data-preco]').textContent = o.dataset.preco;
     }
   };
-  form.addEventListener('change', atualizar);
-  form.addEventListener('submit', (e) => e.preventDefault());
-  atualizar();
-  if (barra) new IntersectionObserver(([x]) => {
+  if (form) {
+    form.addEventListener('change', atualizar);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    atualizar();
+  }
+  if (barra && principal) new IntersectionObserver(([x]) => {
     const mostrar = !x.isIntersecting;
     barra.classList.toggle('visivel', mostrar);
     barra.inert = !mostrar;
